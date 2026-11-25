@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editorial</title>
+  </head>
+  <body>
+    <h1>{{editorial.nombre}}</h1>
+    <h2>Libros:</h2>
+    <ul>
+      {% for libro in editorial.libros.all %}
+      <li>{{libro.titulo}}</li>
+      {% endfor %}
+    </ul>
+
+  </body>
+</html>
