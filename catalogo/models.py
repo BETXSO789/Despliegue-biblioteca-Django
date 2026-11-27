@@ -43,8 +43,8 @@ class Libro(models.Model):
     isbn = models.CharField(max_length=13, unique=True)
     sinopsis = models.TextField(blank=True)
     fecha_publicacion = models.DateField()
-    paginas = models.DecimalField(max_digits=4, decimal_places=2)
-    precio = models.PositiveIntegerField(max_length=3)
+    paginas = models.PositiveIntegerField()
+    precio = models.DecimalField(max_digits=4, decimal_places=2)
     disponible = models.BooleanField(default=True)
     genero = models.CharField(max_length=3, choices=Genero.choices, default=Genero.NOVELA)
     dificultad = models.IntegerField(choices=Dificultad.choices, default=Dificultad.BASICA)
@@ -77,6 +77,7 @@ class Participacion(models.Model):
     autor= models.ForeignKey(Autor, on_delete=models.CASCADE, related_name="participaciones")
     funcion= models.CharField(max_length=3, choices=Funcion.choices, default=Funcion.PRINCIPAL)
     fecha_incorporacion= models.DateField(null=True, blank=True)
+
     class Meta:
         constraints = [
             models.UniqueConstraint(
@@ -101,6 +102,15 @@ class Prestamo(models.Model):
 
     def __str__(self):
         return f"Préstamo {self.pk}: {self.libro}"
+    
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["libro"],
+                condition=models.Q(fecha_devolucion__isnull=True),
+                name="un_prestamo_activo_por_libro",
+            )
+        ]
 
 class Perfil(models.Model):
     usuario = models.OneToOneField(

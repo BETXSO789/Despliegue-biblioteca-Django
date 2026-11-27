@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Autor, Editorial, Libro, Participacion, Prestamo
+from .models import Autor, Editorial, Libro, Participacion, Prestamo, Perfil
 # Register your models here.
 admin.site.site_header = "Cabeza"
 admin.site.register(Autor)
@@ -15,3 +15,4 @@ class LibroAdmin(admin.ModelAdmin):
 admin.site.register(Editorial)
 admin.site.register(Participacion)
 admin.site.register(Prestamo)
+admin.site.register(Perfil)
