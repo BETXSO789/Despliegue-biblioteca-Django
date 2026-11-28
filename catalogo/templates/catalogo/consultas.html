@@ -1,0 +1,103 @@
+{% extends 'catalogo/base.html' %} {% block contenido %}
+<div>
+  <h1>Reporte de Consultas ORM</h1>
+  <section>
+    <h2>2. Buscar libro por título</h2>
+    {% if query_busqueda %}
+    <h3>Resultados para "{{ query_busqueda }}":</h3>
+    <ul>
+      {% for libro in libros_buscados %}
+      <li><strong>{{ libro.titulo }}</strong> - {{ libro.precio }} €</li>
+      {% empty %}
+      <li>No se encontraron libros que coincidan con la búsqueda.</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+  <section>
+    <h2>5. Precio Medio Global (aggregate)</h2>
+    <p>
+      <strong>Precio medio de los libros:</strong>
+      {{precio_medio|floatformat:2|default:"0.00" }} €
+    </p>
+  </section>
+  <section>
+    <h2>1. Libros Disponibles (Ordenados por Título)</h2>
+    <ul>
+      {% for libro in libros_disponibles %}
+      <li>
+        {{ libro.titulo }} - {{ libro.precio }} € (ISBN: {{ libro.isbn }})
+      </li>
+      {% empty %}
+      <li>No hay libros disponibles actualmente.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h2>6. Número de Libros por Editorial (annotate)</h2>
+    {% for ed in editoriales %} {% empty %} {% endfor %}
+    <table cellpadding="8">
+      <thead>
+        <tr>
+          <th>Editorial</th>
+          <th>Cantidad de Libros</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ ed.nombre }}</td>
+          <td>{{ ed.num_libros }}</td>
+        </tr>
+        <tr>
+          <td colspan="2">No hay editoriales registradas.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>7. Préstamos Activos</h2>
+    <ul>
+      {% for prestamo in prestamos_activos %}
+      <li>
+        <strong>{{ prestamo.libro.titulo }}</strong> prestado a
+        {{prestamo.usuario.username }} el {{
+        prestamo.fecha_prestamo|date:"d/m/YH:i" }}
+      </li>
+      {% empty %}
+      <li>No hay préstamos activos en este momento.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h2>3 y 4. Filtrado por Editorial y Autor Concreto</h2>
+    {% if editorial_seleccionada %}
+    <p>
+      <strong
+        >Libros de la editorial "{{ editorial_seleccionada.nombre }}":</strong
+      >
+    </p>
+    <ul>
+      {% for libro in libros_editorial %}
+      <li>{{ libro.titulo }}</li>
+      {% empty %}
+      <li>Esta editorial no tiene libros registrados.</li>
+      {% endfor %}
+    </ul>
+    {% endif %} {% if autor_seleccionado %}
+    <p>
+      <strong
+        >Libros escritos por "{{ autor_seleccionado.nombre }} {{
+        autor_seleccionado.apellidos }}":</strong
+      >
+    </p>
+    <ul>
+      {% for libro in libros_autor %}
+      <li>{{ libro.titulo }}</li>
+      {% empty %}
+      <li>Este autor no tiene libros vinculados.</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -27,4 +27,5 @@ urlpatterns = [
     path('libroeditorial/', views.libroeditorial, name='libroeditorial'),
     path('prestamo/<int:libro_id>/<int:usuario>', views.prestar_libro, name='prestar_libro'),
     path('devolver/<int:prestamo_id>', views.devolver_libro, name='devolver_libro'),
+    path('consultas/', views.consultas_orm, name='consultas_orm'),
 ]

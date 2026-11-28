@@ -1,80 +1,36 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Biblioteca - Inicio</title>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        margin: 40px;
-        line-height: 1.6;
-      }
-      nav {
-        margin-bottom: 20px;
-        padding: 10px;
-        background: #f4f4f4;
-        border-radius: 5px;
-      }
-      nav a {
-        margin-right: 15px;
-        text-decoration: none;
-        font-weight: bold;
-        color: #0056b3;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 15px;
-      }
-      th,
-      td {
-        border: 1px solid #ddd;
-        padding: 10px;
-        text-align: left;
-      }
-      th {
-        background-color: #0056b3;
-        color: white;
-      }
-    </style>
-  </head>
-  <body>
-    <nav>
-      <a href="{% url 'principal' %}">📚 Catálogo Principal</a>
-      <a href="{% url 'estadisticas' %}"
-        >📊 Ver Estadísticas (Aggregate & Annotate)</a
-      >
-    </nav>
+{% extends 'biblioteca/base.html' %}
 
-    <h1>Catálogo de la Biblioteca</h1>
+{% block titulo %}Biblioteca - Inicio{% endblock %}
 
-    <table>
-      <thead>
-        <tr>
-          <th>Título</th>
-          <th>Autor</th>
-          <th>Editorial</th>
-          <th>Género</th>
-          <th>Páginas</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for libro in libros %}
-        <tr>
-          <td>{{ libro.titulo }}</td>
-          <td>{{ libro.autor }}</td>
-          <td>{{ libro.editorial|default:"Sin editorial" }}</td>
-          <td>{{ libro.get_genero_display }}</td>
-          <td>{{ libro.paginas }}</td>
-          <td>{{ libro.precio }} €</td>
-        </tr>
-        {% empty %}
-        <tr>
-          <td colspan="6">No hay libros registrados todavía.</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </body>
-</html>
+{% block contenido %}
+  <h1>Catálogo de la Biblioteca</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Editorial</th>
+        <th>Género</th>
+        <th>Páginas</th>
+        <th>Precio</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for libro in libros %}
+      <tr>
+        <td>{{ libro.titulo }}</td>
+        <td>{{ libro.autor }}</td>
+        <td>{{ libro.editorial|default:"Sin editorial" }}</td>
+        <td>{{ libro.get_genero_display }}</td>
+        <td>{{ libro.paginas }}</td>
+        <td>{{ libro.precio }} €</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6">No hay libros registrados todavía.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
