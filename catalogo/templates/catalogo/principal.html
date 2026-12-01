@@ -1,35 +1,33 @@
-{% extends 'biblioteca/base.html' %}
+{% extends 'catalogo/base.html' %} {% block titulo %}Biblioteca - Inicio
+{%endblock %} {% block contenido %}
+<h1>Catálogo de la Biblioteca</h1>
 
-{% block titulo %}Biblioteca - Inicio{% endblock %}
-
-{% block contenido %}
-  <h1>Catálogo de la Biblioteca</h1>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Título</th>
-        <th>Autor</th>
-        <th>Editorial</th>
-        <th>Género</th>
-        <th>Páginas</th>
-        <th>Precio</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for libro in libros %}
-      <tr>
-        <td>{{ libro.titulo }}</td>
-        <td>{{ libro.autor }}</td>
-        <td>{{ libro.editorial|default:"Sin editorial" }}</td>
-        <td>{{ libro.get_genero_display }}</td>
-        <td>{{ libro.paginas }}</td>
-        <td>{{ libro.precio }} €</td>
-      </tr>
-      {% empty %}
-      <tr>
-        <td colspan="6">No hay libros registrados todavía.</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+<table>
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Autor</th>
+      <th>Editorial</th>
+      <th>Género</th>
+      <th>Páginas</th>
+      <th>Precio</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for libro in libros %}
+    <tr>
+      <td>{{ libro.titulo }}</td>
+      <td>{% for autor in libro.autores.all %} {{ autor }}. {% endfor %}</td>
+      <td>{{ libro.editorial|default:"Sin editorial" }}</td>
+      <td>{{ libro.get_genero_display }}</td>
+      <td>{{ libro.paginas }}</td>
+      <td>{{ libro.precio }} €</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">No hay libros registrados todavía.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

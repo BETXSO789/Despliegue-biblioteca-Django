@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block titulo %}Biblioteca{% endblock %}</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        line-height: 1.6;
+      }
+      nav {
+        margin-bottom: 20px;
+        padding: 10px;
+        background: #f4f4f4;
+        border-radius: 5px;
+      }
+      nav a {
+        margin-right: 15px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #0056b3;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+      }
+      th {
+        background-color: #0056b3;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="{% url 'principal' %}">📚 Catálogo Principal</a>
+      <a href="{% url 'estadisticas' %}"
+        >📊 Ver Estadísticas (Aggregate & Annotate)</a
+      >
+    </nav>
+
+    <main>{% block contenido %}{% endblock %}</main>
+  </body>
+</html>

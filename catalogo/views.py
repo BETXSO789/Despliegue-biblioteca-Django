@@ -37,7 +37,7 @@ def estadisticas(request):
 
 def editoriales(request):
     editoriales= Editorial.objects.annotate(total_libros=Count("libros"))
-    return render(request, 'catalogo/editoriales.html', {'editoriales': editoriales})
+    return render(request, 'catalogo/edito riales.html', {'editoriales': editoriales})
 
 def editorial(request, pk):
     editorial=  get_object_or_404(Editorial, pk=pk)
